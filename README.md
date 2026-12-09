@@ -19,117 +19,155 @@
 
 ---
 
-## Overview
+# 🧠 DocumentQNATool – AI-Powered Document Assistant
 
-**docqnatool** is a document Q&A assistant built with Streamlit. Upload PDF, DOCX, or TXT files, and ask questions about their content. The tool extracts and indexes text from your documents (including OCR for scanned images), then uses a Groq-hosted LLaMA model to answer your questions with relevant context.
+An AI-powered document question-answering application built with **Python, Streamlit, LangChain, FAISS and Groq LLM**.
 
-Try the hosted version: [docqnatool.streamlit.app](https://docqnatool.streamlit.app/)
+Upload your documents, extract their content and ask questions using a conversational AI interface.
 
----
+## 🚀 Features
 
-## How it works
+- **Multiple Document Formats:** Upload PDF, DOCX and TXT files.
+- **OCR Support:** Extract text from scanned documents and embedded images using Tesseract OCR.
+- **AI-Powered Q&A:** Ask questions about uploaded documents using Groq-hosted LLaMA models.
+- **Document Search:** Retrieve relevant document sections using TF-IDF and FAISS.
+- **Chat Interface:** Interact with your documents through a conversational interface.
+- **Duplicate Detection:** Identify duplicate uploads using MD5 hashing.
+- **Document Statistics:** Track uploaded files, word counts and file sizes.
+- **Session Management:** Clear uploaded documents and conversation history.
 
-1. Uploaded documents are parsed and text is extracted (with optional OCR via Tesseract).
-2. Text is split into chunks and embedded using a TF-IDF vectorizer.
-3. Chunks are stored in a FAISS vector index for fast similarity search.
-4. When you ask a question, the top matching chunks are retrieved and passed as context to `llama-3.3-70b-versatile` via the Groq API.
-5. The model returns an answer grounded in your document content.
+## 🛠️ Technology Stack
 
----
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Frontend | Streamlit |
+| LLM | Groq API (LLaMA 3.3) |
+| Framework | LangChain |
+| Vector Database | FAISS |
+| Text Processing | TF-IDF |
+| Document Processing | PyMuPDF, python-docx |
+| OCR | Tesseract |
+| Machine Learning | Scikit-learn, NumPy |
 
-## Features
+## 📂 Project Structure
 
-- Supports PDF, DOCX, and TXT file formats
-- OCR support via Tesseract for scanned images embedded in documents
-- Duplicate file detection using MD5 hashing
-- Chat-style interface with message history
-- Per-session file stats (file count, word count, total size)
-
----
-
-## Requirements
-
-- Python 3.11+
-- [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) installed on your system
-- A [Groq API key](https://console.groq.com/)
-
----
-
-## Setup
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/crimsonKn1ght/docqnatool.git
-cd docqnatool
+```text
+DocumentQNATool/
+│
+├── .devcontainer/
+│   └── devcontainer.json
+│
+├── .gitignore
+├── LICENSE
+├── README.md
+├── app.py
+├── packages.txt
+└── requirements.txt
 ```
 
-**2. Install system dependencies**
+## ⚙️ Installation and Setup
 
-On Debian/Ubuntu:
+### 1. Clone the repository
+
 ```bash
-sudo apt-get install $(cat packages.txt)
+git clone https://github.com/aryaaaaa-prakash/DocumentQNATool.git
+cd DocumentQNATool
 ```
 
-On macOS (Homebrew):
+### 2. Create a virtual environment
+
 ```bash
-brew install tesseract tesseract-lang
+python -m venv venv
 ```
 
-**3. Install Python dependencies**
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Set your Groq API key**
+### 4. Install Tesseract OCR
 
-```bash
-export GROQ_API_KEY=your_key_here
+Install Tesseract OCR on your system if you want to process scanned documents and images.
+
+### 5. Configure the Groq API key
+
+Get an API key from:
+
+https://console.groq.com/
+
+In Windows CMD, run:
+
+```cmd
+set GROQ_API_KEY=your_api_key_here
 ```
 
-Or create a `.env` file in the project root:
-```
-GROQ_API_KEY=your_key_here
-```
+Replace `your_api_key_here` with your actual API key.
 
----
+Keep your API key private. Never commit it to GitHub.
 
-## Usage
+### 6. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-Then open `http://localhost:8501` in your browser.
+Open your browser at:
 
-1. Use the sidebar to upload one or more documents (PDF, DOCX, or TXT).
-2. Toggle OCR on or off depending on whether your documents contain scanned images.
-3. Once processing is complete, type your question in the chat box.
-4. Use "Clear All Documents" in the sidebar to reset the session.
+http://localhost:8501
 
----
+## 📖 How to Use
 
-## Configuration
+1. Launch the application.
+2. Upload one or more PDF, DOCX or TXT documents.
+3. Enable OCR if your documents contain scanned images.
+4. Wait for document processing and indexing.
+5. Enter your questions in the chat interface.
+6. Receive AI-generated answers based on retrieved document content.
+7. Use the sidebar to clear documents and reset the session.
 
-The following values can be changed at the top of `app.py` under the `CONSTANTS` section:
+## 🔧 Configuration
 
-| Constant | Default | Description |
+The following parameters can be modified in `app.py`:
+
+| Parameter | Default | Description |
 |---|---|---|
-| `LLM_MODEL_NAME` | `llama-3.3-70b-versatile` | Groq model to use for answering |
-| `LLM_TEMPERATURE` | `0` | Model temperature (0 = deterministic) |
-| `CHUNK_SIZE` | `1000` | Characters per document chunk |
-| `CHUNK_OVERLAP` | `200` | Overlap between consecutive chunks |
-| `SIMILARITY_TOP_K` | `5` | Number of chunks retrieved per question |
+| LLM_MODEL_NAME | llama-3.3-70b-versatile | Groq language model |
+| LLM_TEMPERATURE | 0 | Response randomness |
+| CHUNK_SIZE | 1000 | Document chunk size |
+| CHUNK_OVERLAP | 200 | Overlap between chunks |
+| SIMILARITY_TOP_K | 5 | Number of retrieved chunks |
+
+## 🔐 Environment Variables
+
+| Variable | Description |
+|---|---|
+| GROQ_API_KEY | Authentication key for Groq API |
+
+## 📌 Future Improvements
+
+- Support for additional document formats.
+- Persistent conversation history.
+- Improved retrieval and document ranking.
+- Source citations with page references.
+- Multi-provider LLM integration.
+- Docker-based deployment.
+- Automated testing and evaluation.
+
+## 📄 License
+
+This project is distributed under the MIT License.
+
+See the [LICENSE](LICENSE) file for the original copyright notice and complete licensing terms.
 
 ---
 
-## Dev container
+**DocumentQNATool** – Making document interaction smarter with AI.
 
-A `.devcontainer` config is included for use with VS Code or GitHub Codespaces. It targets Python 3.11, installs all dependencies automatically, and exposes port 8501.
-
----
-
-## License
-
-MIT. See [LICENSE](LICENSE) for details.
